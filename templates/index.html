@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Churn Prediction</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            margin-top: 50px;
+            padding: 20px;
+            background: white;
+            display: inline-block;
+            border-radius: 10px;
+        }
+
+        input, select {
+            margin: 10px;
+            padding: 8px;
+            width: 200px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        h2 {
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Customer Churn Prediction</h2>
+
+    <form action="/predict" method="post">
+
+        <input type="number" name="Age" placeholder="Age" required><br>
+
+        <select name="FrequentFlyer">
+            <option value="1">Frequent Flyer (Yes)</option>
+            <option value="0">Frequent Flyer (No)</option>
+        </select><br>
+
+        <select name="AnnualIncomeClass">
+            <option value="0">Low Income</option>
+            <option value="1">Middle Income</option>
+            <option value="2">High Income</option>
+        </select><br>
+
+        <input type="number" name="ServicesOpted" placeholder="Services Opted" required><br>
+
+        <select name="AccountSyncedToSocialMedia">
+            <option value="1">Synced (Yes)</option>
+            <option value="0">Synced (No)</option>
+        </select><br>
+
+        <select name="BookedHotelOrNot">
+            <option value="1">Booked Hotel (Yes)</option>
+            <option value="0">Booked Hotel (No)</option>
+        </select><br>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    <h3>{{ prediction_text }}</h3>
+</div>
+
+</body>
+</html>
